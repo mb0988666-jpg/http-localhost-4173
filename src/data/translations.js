@@ -64,7 +64,7 @@ export const TRANSLATIONS = {
       emptyDesc: 'جرّب كتابة كلمة أخرى أو اعرض جميع أقسام المنيو.',
       showAll: 'عرض كل المنيو',
       addedToast: (name) => `تمت إضافة "${name}" إلى السلة`,
-      categories: { all: 'Todo', hotdrinks: 'Bebidas Calientes', juices: 'Zumos', icedrinks: 'Bebidas Heladas', slush: 'Granizados', milkshake: 'Batidos', cocktail: 'Cócteles', smoothie: 'Smoothies', fries: 'Patatas Fritas', desserts: 'Postres y Gofres', fries: 'قسم الفرايز', desserts: 'الحلويات والوافل' },
+      categories: { all: 'Todo', hotdrinks: 'Bebidas Calientes', juices: 'Zumos', icedrinks: 'Bebidas Heladas', slush: 'Granizados', milkshake: 'Batidos', cocktail: 'Cócteles', smoothie: 'Smoothies', fries: 'Patatas Fritas', desserts: 'Postres y Gofres', beefburger: 'Hamburguesas de Res', chickenburger: 'Pollo y Menús', sandwiches: 'Sándwiches y Croissants', beefburger: 'بيف برجر', chickenburger: 'تشكن برجر ووجبات', sandwiches: 'ساندوتشات وكرواسون', fries: 'قسم الفرايز', desserts: 'الحلويات والوافل' },
     },
     cart: {
       title: 'سلة الطلبات',
@@ -243,7 +243,7 @@ export const TRANSLATIONS = {
       emptyDesc: 'Try another keyword or view all menu categories.',
       showAll: 'Show Full Menu',
       addedToast: (name) => `Added "${name}" to cart`,
-      categories: { all: 'All', hotdrinks: 'Hot Drinks', juices: 'Juices', icedrinks: 'Ice Drinks', slush: 'Slash Can', milkshake: 'Milkshake', cocktail: 'Cocktail', smoothie: 'Smoothie', fries: 'Fries Section', desserts: 'Desserts & Waffles' },
+      categories: { all: 'All', hotdrinks: 'Hot Drinks', juices: 'Juices', icedrinks: 'Ice Drinks', slush: 'Slash Can', milkshake: 'Milkshake', cocktail: 'Cocktail', smoothie: 'Smoothie', fries: 'Fries Section', desserts: 'Desserts & Waffles', beefburger: 'Beef Burgers', chickenburger: 'Chicken Burgers & Meals', sandwiches: 'Sandwiches & Croissants' },
     },
     cart: {
       title: 'Your Order',
@@ -422,7 +422,7 @@ export const TRANSLATIONS = {
       emptyDesc: '別のキーワードで検索するか、すべてのカテゴリーを表示してください。',
       showAll: 'すべてのメニューを表示',
       addedToast: (name) => `「${name}」をカートに追加しました`,
-      categories: { all: 'すべて', hotdrinks: 'ホットドリンク', juices: 'ジュース', icedrinks: 'アイスドリンク', slush: 'スラッシュ', milkshake: 'ミルクシェイク', cocktail: 'カクテル', smoothie: 'スムージー', fries: 'フライドポテト', desserts: 'デザート＆ワッフル' },
+      categories: { all: 'すべて', hotdrinks: 'ホットドリンク', juices: 'ジュース', icedrinks: 'アイスドリンク', slush: 'スラッシュ', milkshake: 'ミルクシェイク', cocktail: 'カクテル', smoothie: 'スムージー', fries: 'フライドポテト', desserts: 'デザート＆ワッフル', beefburger: 'ビーフバーガー', chickenburger: 'チキンバーガー＆セット', sandwiches: 'サンド＆クロワッサン' },
     },
     cart: {
       title: 'ご注文カート',
@@ -790,7 +790,7 @@ export const TRANSLATIONS = {
       emptyDesc: 'Prova un’altra parola chiave o visualizza tutte le categorie.',
       showAll: 'Mostra Tutto il Menu',
       addedToast: (name) => `"${name}" aggiunto al carrello`,
-      categories: { all: 'Tutto', hotdrinks: 'Bevande Calde', juices: 'Succhi', icedrinks: 'Bevande Fredde', slush: 'Granite', milkshake: 'Milkshake', cocktail: 'Cocktail', smoothie: 'Smoothie', fries: 'Patatine', desserts: 'Dolci e Waffle' },
+      categories: { all: 'Tutto', hotdrinks: 'Bevande Calde', juices: 'Succhi', icedrinks: 'Bevande Fredde', slush: 'Granite', milkshake: 'Milkshake', cocktail: 'Cocktail', smoothie: 'Smoothie', fries: 'Patatine', desserts: 'Dolci e Waffle', beefburger: 'Burger di Manzo', chickenburger: 'Burger di Pollo e Menu', sandwiches: 'Panini e Croissant' },
     },
     cart: {
       title: 'Il Tuo Ordine',

@@ -66,6 +66,9 @@ export const MENU_CATEGORIES = [
   { id: 'smoothie', label: 'السموزي' },
   { id: 'fries', label: 'قسم الفرايز' },
   { id: 'desserts', label: 'الحلويات والوافل' },
+  { id: 'beefburger', label: 'بيف برجر' },
+  { id: 'chickenburger', label: 'تشكن برجر ووجبات' },
+  { id: 'sandwiches', label: 'ساندوتشات وكرواسون' },
 ];
 
 /**
@@ -202,6 +205,29 @@ export const MENU_ITEMS = [
   { id: 'des-19', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'تشيز مادنس نيوتيلا (Cheese Madness Nutella)', description: 'تشيز كيك مثلج بصوص النوتيلا.', price: 120, image: './images/lava-cake.jpg' },
   { id: 'des-20', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'تشيز مادنس لوتس (Cheese Madness Lotus)', description: 'تشيز كيك مثلج بصوص اللوتس.', price: 120, image: './images/kunafa.jpg' },
   { id: 'des-21', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'آيس كريم موفنبيك (Movenpick Ice Cream)', description: 'آيس كريم موفنبيك الفاخر.', price: 50, image: './images/milkshake-straw.jpg' },
+
+  // بيف برجر (Burger Beef)
+  { id: 'beef-1', category: 'beefburger', categoryLabel: 'بيف برجر', name: 'بيف & تشيكن (Beef & Chicken)', description: 'صوص بيج تيستي، خس، طماطم، خيار مخلل، بصل، قطعة برجر، صوص باربكيو، فراخ، صوص شيدر.', price: 240, image: './images/burger-dark.jpg' },
+  { id: 'beef-2', category: 'beefburger', categoryLabel: 'بيف برجر', name: 'برجر إكس إيربن (Burger X Urban)', description: 'صوص بيج تيستي، خس، طماطم، خيار مخلل، بصل مكرمل، قطعة برجر، حلقات بصل، قطعة بيكون، باربكيو، صوص شيدر (دبل 255 ج.م).', price: 195, image: './images/burger-charcoal.jpg' },
+  { id: 'beef-3', category: 'beefburger', categoryLabel: 'بيف برجر', name: 'برجر جافا (Burger Java)', description: 'صوص بيج تيستي، قطعة بيف، لحمة ستيك، سجق، موتزاريلا ستيك، صوص باربكيو، صوص شيدر (دبل 305 ج.م).', price: 255, image: './images/burger-dark.jpg' },
+  { id: 'beef-4', category: 'beefburger', categoryLabel: 'بيف برجر', name: 'أوريجينال برجر (Original Burger)', description: 'صوص بيج تيستي، خس، طماطم، خيار مخلل، بصل، قطعة برجر، صوص شيدر (دبل 205 ج.م).', price: 145, image: './images/burger-dark.jpg' },
+  { id: 'beef-5', category: 'beefburger', categoryLabel: 'بيف برجر', name: 'بيف بيكون برجر (Beef Bacon Burger)', description: 'صوص بيج تيستي، خس، طماطم، خيار مخلل، بصل، قطعة برجر، قطعة بيكون، صوص شيدر، باربكيو صوص (دبل 230 ج.م).', price: 175, image: './images/burger-charcoal.jpg' },
+  { id: 'beef-6', category: 'beefburger', categoryLabel: 'بيف برجر', name: 'تشيز لافرز برجر (Cheese Lovers Burger)', description: 'صوص بيج تيستي، خس، طماطم، خيار مخلل، بصل، قطعة برجر، غرقان صوص شيدر (دبل 230 ج.م).', price: 170, image: './images/burger-dark.jpg' },
+  { id: 'beef-7', category: 'beefburger', categoryLabel: 'بيف برجر', name: 'سموك هاوس برجر (Smoke House Burger)', description: 'صوص بيج تيستي، خس، طماطم، خيار مخلل، بصل، قطعة برجر، قطعة سموك هاوس، صوص شيدر، باربكيو صوص (دبل 230 ج.م).', price: 175, image: './images/burger-charcoal.jpg' },
+
+  // تشكن برجر ووجبات جافا (Burger Chicken & Meals)
+  { id: 'chk-1', category: 'chickenburger', categoryLabel: 'تشكن برجر ووجبات', name: 'تشيكن أوريجينال (Chicken Original)', description: 'صوص مايونيز، خس، طماطم، خيار مخلل، فراخ، صوص بيج تيستي، صوص شيدر.', price: 145, image: './images/chicken-sandwich.jpg' },
+  { id: 'chk-2', category: 'chickenburger', categoryLabel: 'تشكن برجر ووجبات', name: 'تشيكن بيكون برجر (Chicken Bacon Burger)', description: 'صوص مايونيز، خس، طماطم، خيار مخلل، فراخ، قطعة بيكون، صوص باربكيو، صوص بيج تيستي، صوص شيدر (دبل 225 ج.م).', price: 175, image: './images/chicken-sandwich.jpg' },
+  { id: 'chk-3', category: 'chickenburger', categoryLabel: 'تشكن برجر ووجبات', name: 'تشيكن تشيز لافرز (Chicken Cheese Lovers)', description: 'صوص مايونيز، خس، طماطم، خيار مخلل، فراخ، صوص بيج تيستي، غرقان صوص شيدر (دبل 225 ج.م).', price: 165, image: './images/chicken-sandwich.jpg' },
+  { id: 'chk-4', category: 'chickenburger', categoryLabel: 'تشكن برجر ووجبات', name: 'تشيكن موتزاريلا (Chicken Mozzarella)', description: 'صوص مايونيز، خس، طماطم، خيار مخلل، فراخ، 2 قطعة موتزاريلا ستيك، صوص بيج تيستي، صوص شيدر (دبل 225 ج.م).', price: 175, image: './images/chicken-sandwich.jpg' },
+  { id: 'chk-5', category: 'chickenburger', categoryLabel: 'تشكن برجر ووجبات', name: 'تشيكن رابس (Chicken Wraps Burger)', description: 'صدور دجاج مقرمشة، البيكون البقري، المشروم السوتيه، صوص الشيدر (دبل 240 ج.م).', price: 185, image: './images/shawarma.jpg' },
+  { id: 'chk-6', category: 'chickenburger', categoryLabel: 'تشكن برجر ووجبات', name: 'وجبة استربس 3 قطع (Strips Meal)', description: 'صوص مايونيز، صوص بيج تيستي، صوص شيدر، بطاطس، رغيف عيش.', price: 145, image: './images/chicken-plate.jpg' },
+  { id: 'chk-7', category: 'chickenburger', categoryLabel: 'تشكن برجر ووجبات', name: 'صينية جافا - تكفي 8 أفراد (Java Tray)', description: 'برجر، بطاطس، عيش رول، صوصات، خضار — تكفي 8 أفراد.', price: 800, image: './images/grill-platter.jpg' },
+
+  // ساندوتشات وكرواسون (Sandwiches & Croissant)
+  { id: 'sand-1', category: 'sandwiches', categoryLabel: 'ساندوتشات وكرواسون', name: 'كلاسيك كرواسون (Classic Croissant)', description: 'كرواسون، جبن الشيدر، خس، جبن كريمي، جرجير.', price: 85, image: './images/club-sandwich.jpg' },
+  { id: 'sand-2', category: 'sandwiches', categoryLabel: 'ساندوتشات وكرواسون', name: 'كلوب ساندوتش (Club Sandwich)', description: 'توست، التيركي المدخن، جبن الشيدر، جبن كريمي، شرائح خس، شرائح طماطم، شريحة من صدور الدجاج.', price: 110, image: './images/club-sandwich.jpg' },
+  { id: 'sand-3', category: 'sandwiches', categoryLabel: 'ساندوتشات وكرواسون', name: 'فورماجيو (Formaggio)', description: 'ميكس جبن، زيتون مخلل، بيكون، تركي مدخن، خس.', price: 105, image: './images/shawarma.jpg' },
 ];
 
 // قيم ومميزات قسم "من نحن" (بدون ادعاءات تاريخية أو جوائز وهمية)
