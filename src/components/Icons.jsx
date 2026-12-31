@@ -1,47 +1,72 @@
 import React from 'react';
 
-/** شعار Java Zone الهندسي الفاخر باللون الذهبي */
-export function BrandEmblem({ className = 'w-10 h-10' }) {
+/** شعار JAVA — Drinks & Burger النيون الأصفر (برجر + بطاطس + مشروب) */
+export function BrandEmblem({ className = 'w-11 h-11' }) {
   return (
     <svg
-      viewBox="0 0 48 48"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      <rect
-        x="4"
-        y="4"
-        width="40"
-        height="40"
-        rx="12"
-        stroke="url(#goldGrad)"
-        strokeWidth="1.5"
-      />
-      <rect
-        x="11"
-        y="11"
-        width="26"
-        height="26"
-        rx="3"
-        transform="rotate(45 24 24)"
-        stroke="url(#goldGrad)"
-        strokeWidth="1.2"
-        opacity="0.7"
+      {/* البطاطس (يسار أعلى) */}
+      <path
+        d="M14 25L11 13M18 24L16 11M22 23L21 10M26 23L26 11"
+        stroke="#facc15"
+        strokeWidth="2"
+        strokeLinecap="round"
       />
       <path
-        d="M24 14C26.5 18 28 21 28 24.5C28 27 26.2 29.5 24 30.5C21.8 29.5 20 27 20 24.5C20 21 21.5 18 24 14Z"
-        fill="url(#goldGrad)"
+        d="M12 24H27L25 32H14L12 24Z"
+        stroke="#facc15"
+        strokeWidth="2"
+        strokeLinejoin="round"
       />
-      <circle cx="24" cy="34" r="1.4" fill="#d4af6a" />
-      <defs>
-        <linearGradient id="goldGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#e7cb92" />
-          <stop offset="0.5" stopColor="#d4af6a" />
-          <stop offset="1" stopColor="#a88342" />
-        </linearGradient>
-      </defs>
+      {/* المشروب مع الشاليموه (يمين أعلى) */}
+      <path
+        d="M41 19H53L50 34H43L41 19Z"
+        stroke="#facc15"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M47 19L50 9L54 8"
+        stroke="#facc15"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* البرجر (المنتصف) */}
+      <path
+        d="M16 38C16 30 23 26 32 26C41 26 48 30 48 38H16Z"
+        stroke="#facc15"
+        strokeWidth="2.3"
+        strokeLinejoin="round"
+      />
+      <circle cx="25" cy="32" r="1" fill="#facc15" />
+      <circle cx="32" cy="30" r="1" fill="#facc15" />
+      <circle cx="39" cy="32" r="1" fill="#facc15" />
+      {/* الجبن الذائب واللحم */}
+      <path
+        d="M14 42H50"
+        stroke="#facc15"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M22 42V46C22 47.5 24 47.5 24 46V42M34 42V48C34 49.5 36.5 49.5 36.5 48V42"
+        stroke="#facc15"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      {/* الخبز السفلي */}
+      <path
+        d="M17 48H47C47 52 43 55 32 55C21 55 17 52 17 48Z"
+        stroke="#facc15"
+        strokeWidth="2.3"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -61,13 +86,13 @@ export function WhatsAppIcon({ className = 'w-5 h-5' }) {
   );
 }
 
-/** زخرفة فاصل عربي ناعم بين الأقسام */
+/** زخرفة فاصل ناعم بين الأقسام */
 export function SectionOrnament() {
   return (
     <div className="flex items-center justify-center gap-3 my-4" aria-hidden="true">
-      <span className="h-px w-12 sm:w-20 bg-gradient-to-l from-[#d4af6a]/70 to-transparent" />
-      <span className="w-2 h-2 rotate-45 border border-[#d4af6a]/80 bg-[#d4af6a]/20" />
-      <span className="h-px w-12 sm:w-20 bg-gradient-to-r from-[#d4af6a]/70 to-transparent" />
+      <span className="h-px w-12 sm:w-20 bg-gradient-to-l from-[#facc15]/70 to-transparent" />
+      <span className="w-2 h-2 rotate-45 border border-[#facc15]/80 bg-[#facc15]/25" />
+      <span className="h-px w-12 sm:w-20 bg-gradient-to-r from-[#facc15]/70 to-transparent" />
     </div>
   );
 }
