@@ -64,6 +64,8 @@ export const MENU_CATEGORIES = [
   { id: 'milkshake', label: 'الميلك شيك' },
   { id: 'cocktail', label: 'الكوكتيل' },
   { id: 'smoothie', label: 'السموزي' },
+  { id: 'fries', label: 'قسم الفرايز' },
+  { id: 'desserts', label: 'الحلويات والوافل' },
 ];
 
 /**
@@ -169,6 +171,37 @@ export const MENU_ITEMS = [
   { id: 'hot-23', category: 'hotdrinks', categoryLabel: 'المشروبات الساخنة', name: 'Caramel Macchiato', description: 'كراميل ماكياتو.', price: 75, image: './images/latte-art.jpg' },
   { id: 'hot-24', category: 'hotdrinks', categoryLabel: 'المشروبات الساخنة', name: 'Lotus Latte', description: 'لاتيه بنكهة اللوتس.', price: 75, image: './images/latte-art.jpg' },
   { id: 'hot-25', category: 'hotdrinks', categoryLabel: 'المشروبات الساخنة', name: 'Pistachio Latte', description: 'لاتيه بالفستق.', price: 85, image: './images/latte-art.jpg' },
+
+  // قسم الفرايز (Fries Section)
+  { id: 'fries-1', category: 'fries', categoryLabel: 'قسم الفرايز', name: 'تشيز فرايز (Cheese Fries)', description: 'بطاطس مقرمشة غرقانة بجبنة الشيدر الذائبة.', price: 75, image: './images/club-sandwich.jpg' },
+  { id: 'fries-2', category: 'fries', categoryLabel: 'قسم الفرايز', name: 'فرايز سوبريم (Fries Supreme)', description: 'بطاطس مع قطعة بيكون، سموك هاوس، صوص بيج تيستي، باربكيو، وشيدر.', price: 95, image: './images/club-sandwich.jpg' },
+  { id: 'fries-3', category: 'fries', categoryLabel: 'قسم الفرايز', name: 'فرايز تشكن سوبريم (Chicken Supreme Fries)', description: 'بطاطس مع قطع دجاج، بيكون، سموك هاوس، صوص بيج تيستي، باربكيو، وشيدر.', price: 135, image: './images/chicken-sandwich.jpg' },
+  { id: 'fries-4', category: 'fries', categoryLabel: 'قسم الفرايز', name: 'باكت بطاطس (Packet of Potatoes)', description: 'بطاطس مقرمشة بدون إضافات.', price: 35, image: './images/club-sandwich.jpg' },
+  { id: 'fries-5', category: 'fries', categoryLabel: 'قسم الفرايز', name: 'هالبينو فرايز (Jalapeno Fries)', description: 'بطاطس مع هالبينو، صوص بيج تيستي، شيدر، وباربكيو.', price: 80, image: './images/club-sandwich.jpg' },
+  { id: 'fries-6', category: 'fries', categoryLabel: 'قسم الفرايز', name: 'فرايز جافا (Java Fries)', description: 'بطاطس غرقانة جبنة شيدر مع قطعة برجر وصوص بيج تيستي وباربكيو.', price: 145, image: './images/burger-dark.jpg' },
+
+  // الحلويات والوافل والبان كيك (Desserts, Waffle & Pancake)
+  { id: 'des-1', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'جافا كاب مانجو (Java Cup Mango)', description: 'جافا كاب غني بنكهة المانجو.', price: 125, image: './images/mango-juice.jpg' },
+  { id: 'des-2', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'جافا كاب فراولة (Java Cup Strawberry)', description: 'جافا كاب غني بنكهة الفراولة.', price: 135, image: './images/milkshake-straw.jpg' },
+  { id: 'des-3', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'جافا كاب بان كيك (Java Cup Pancake)', description: 'جافا كاب مع بان كيك وصوص البستاشيو.', price: 160, image: './images/lava-cake.jpg' },
+  { id: 'des-4', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'جافا كاب وافل (Java Cup Waffle)', description: 'جافا كاب مع وافل واختيارك من الميلك شيك.', price: 175, image: './images/baklava.jpg' },
+  { id: 'des-5', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'نيوتيلا وافل (Nutella Waffle)', description: 'وافل مقرمش مغطى بصوص النوتيلا.', price: 70, image: './images/lava-cake.jpg' },
+  { id: 'des-6', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'لوتس وافل (Lotus Waffle)', description: 'وافل دافئ بصوص وبسكويت اللوتس.', price: 80, image: './images/kunafa.jpg' },
+  { id: 'des-7', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'بيستاشيو وافل (Pistachio Waffle)', description: 'وافل دافئ بصوص البستاشيو الفاخر.', price: 85, image: './images/kunafa.jpg' },
+  { id: 'des-8', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'جافا وافل (Java Waffle)', description: 'وافل جافا الخاص بالمكسرات والصوصات.', price: 90, image: './images/baklava.jpg' },
+  { id: 'des-9', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'كراميل وافل (Caramel Waffle)', description: 'وافل دافئ بصوص الكراميل.', price: 65, image: './images/kunafa.jpg' },
+  { id: 'des-10', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'شوكليت وافل (Chocolate Waffle)', description: 'وافل دافئ بصوص الشوكولاتة.', price: 65, image: './images/lava-cake.jpg' },
+  { id: 'des-11', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'نيوتيلا بان كيك (Nutella Pancake)', description: 'بان كيك طري بصوص النوتيلا.', price: 70, image: './images/lava-cake.jpg' },
+  { id: 'des-12', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'لوتس بان كيك (Lotus Pancake)', description: 'بان كيك طري بصوص اللوتس.', price: 80, image: './images/kunafa.jpg' },
+  { id: 'des-13', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'توست بان كيك (Toast Pancake)', description: 'توست بان كيك مميز.', price: 85, image: './images/baklava.jpg' },
+  { id: 'des-14', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'بيستاشيو بان كيك (Pistachio Pancake)', description: 'بان كيك بصوص البستاشيو.', price: 85, image: './images/kunafa.jpg' },
+  { id: 'des-15', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'جافا بان كيك (Java Pancake)', description: 'بان كيك جافا الخاص.', price: 90, image: './images/lava-cake.jpg' },
+  { id: 'des-16', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'تشيز مادنس كراميل (Cheese Madness Caramel)', description: 'تشيز كيك مثلج بصوص الكراميل.', price: 120, image: './images/kunafa.jpg' },
+  { id: 'des-17', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'تشيز مادنس بلوبيري (Cheese Madness Blueberry)', description: 'تشيز كيك مثلج بصوص التوت الأزرق.', price: 120, image: './images/mocktails.jpg' },
+  { id: 'des-18', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'تشيز مادنس فراولة (Cheese Madness Strawberry)', description: 'تشيز كيك مثلج بصوص الفراولة.', price: 120, image: './images/milkshake-straw.jpg' },
+  { id: 'des-19', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'تشيز مادنس نيوتيلا (Cheese Madness Nutella)', description: 'تشيز كيك مثلج بصوص النوتيلا.', price: 120, image: './images/lava-cake.jpg' },
+  { id: 'des-20', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'تشيز مادنس لوتس (Cheese Madness Lotus)', description: 'تشيز كيك مثلج بصوص اللوتس.', price: 120, image: './images/kunafa.jpg' },
+  { id: 'des-21', category: 'desserts', categoryLabel: 'الحلويات والوافل', name: 'آيس كريم موفنبيك (Movenpick Ice Cream)', description: 'آيس كريم موفنبيك الفاخر.', price: 50, image: './images/milkshake-straw.jpg' },
 ];
 
 // قيم ومميزات قسم "من نحن" (بدون ادعاءات تاريخية أو جوائز وهمية)
