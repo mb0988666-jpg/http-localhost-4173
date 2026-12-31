@@ -74,16 +74,6 @@ export const MENU_CATEGORIES = [
 export const MENU_ITEMS = [
   // المقبلات
   {
-    id: 'app-1',
-    category: 'appetizers',
-    categoryLabel: 'المقبلات',
-    name: 'حمص كريمي مع الكبة والمحاشي',
-    description: 'طبق مقبلات شرقية فاخرة يضم حمصاً ناعماً بزيت الزيتون والصنوبر مع ورق عنب وكبة مقرمشة وخبز دافئ.',
-    price: 165,
-    image: './images/appetizers.jpg',
-    tag: 'نموذج مقترح',
-  },
-  {
     id: 'app-2',
     category: 'appetizers',
     categoryLabel: 'المقبلات',
@@ -91,15 +81,6 @@ export const MENU_ITEMS = [
     description: 'خضروات موسمية طازجة مع خبز محمص مقرمش، دبس رمان أصلي، سماق وأعشاب عطرية.',
     price: 95,
     image: './images/fattoush.jpg',
-  },
-  {
-    id: 'app-3',
-    category: 'appetizers',
-    categoryLabel: 'المقبلات',
-    name: 'مازة حمص وفلافل طازجة',
-    description: 'توليفة شهية من الحمص المتبل مع أقراص فلافل مقرمشة وخبز عربي محضر طازجاً.',
-    price: 120,
-    image: './images/hummus-falafel.jpg',
   },
 
   // الوجبات الرئيسية
@@ -282,6 +263,32 @@ export const MENU_ITEMS = [
     price: 60,
     image: './images/orange-juice.jpg',
   },
+  // المشروبات الساخنة (منيو Java Zone الرسمي على خرائط Google)
+  { id: 'hot-1', category: 'drinks', categoryLabel: 'المشروبات', name: 'Lipton Tea', description: 'شاي ليبتون ساخن.', price: 20, image: './images/lemon-mint.jpg' },
+  { id: 'hot-2', category: 'drinks', categoryLabel: 'المشروبات', name: 'Ahmad Tea', description: 'شاي أحمد الكلاسيكي الساخن.', price: 25, image: './images/lemon-mint.jpg' },
+  { id: 'hot-3', category: 'drinks', categoryLabel: 'المشروبات', name: 'Ahmad Tea Green Tea', description: 'شاي أخضر من أحمد تي.', price: 25, image: './images/lemon-mint.jpg' },
+  { id: 'hot-4', category: 'drinks', categoryLabel: 'المشروبات', name: 'Ahmad Tea Fruit Tea', description: 'شاي فواكه من أحمد تي.', price: 35, image: './images/mocktails.jpg' },
+  { id: 'hot-5', category: 'drinks', categoryLabel: 'المشروبات', name: 'Herbs', description: 'مشروب أعشاب دافئة.', price: 25, image: './images/lemon-mint.jpg' },
+  { id: 'hot-6', category: 'drinks', categoryLabel: 'المشروبات', name: 'Herb Cocktail', description: 'كوكتيل أعشاب دافئة مميز.', price: 35, image: './images/lemon-mint.jpg' },
+  { id: 'hot-7', category: 'drinks', categoryLabel: 'المشروبات', name: 'Vitamin C', description: 'مشروب فيتامين سي ساخن.', price: 50, image: './images/orange-juice.jpg' },
+  { id: 'hot-8', category: 'drinks', categoryLabel: 'المشروبات', name: 'Turkish Coffee', description: 'قهوة تركي أصيلة.', price: 35, image: './images/lava-cake.jpg' },
+  { id: 'hot-9', category: 'drinks', categoryLabel: 'المشروبات', name: 'French Coffee', description: 'قهوة فرنسية ناعمة.', price: 45, image: './images/lava-cake.jpg' },
+  { id: 'hot-10', category: 'drinks', categoryLabel: 'المشروبات', name: 'Lavazza Espresso', description: 'إسبريسو لافاتزا غني.', price: 45, image: './images/lava-cake.jpg' },
+  { id: 'hot-11', category: 'drinks', categoryLabel: 'المشروبات', name: 'Macchiato', description: 'ماكياتو إسبريسو مع لمسة حليب.', price: 50, image: './images/lava-cake.jpg' },
+  { id: 'hot-12', category: 'drinks', categoryLabel: 'المشروبات', name: 'Cortado', description: 'كورتادو متوازن.', price: 55, image: './images/lava-cake.jpg' },
+  { id: 'hot-13', category: 'drinks', categoryLabel: 'المشروبات', name: 'Americano', description: 'أمريكانو كلاسيكي.', price: 55, image: './images/lava-cake.jpg' },
+  { id: 'hot-14', category: 'drinks', categoryLabel: 'المشروبات', name: 'Hazelnut Coffee', description: 'قهوة بنكهة البندق.', price: 55, image: './images/lava-cake.jpg' },
+  { id: 'hot-15', category: 'drinks', categoryLabel: 'المشروبات', name: 'Nutella Coffee', description: 'قهوة بالنوتيلا.', price: 55, image: './images/lava-cake.jpg' },
+  { id: 'hot-16', category: 'drinks', categoryLabel: 'المشروبات', name: 'Lotus Coffee', description: 'قهوة ببسكويت اللوتس.', price: 55, image: './images/lava-cake.jpg' },
+  { id: 'hot-17', category: 'drinks', categoryLabel: 'المشروبات', name: 'Latte', description: 'لاتيه كريمي ساخن.', price: 60, image: './images/lava-cake.jpg' },
+  { id: 'hot-18', category: 'drinks', categoryLabel: 'المشروبات', name: 'Nutella Hot Chocolate', description: 'هوت شوكليت بالنوتيلا.', price: 65, image: './images/lava-cake.jpg' },
+  { id: 'hot-19', category: 'drinks', categoryLabel: 'المشروبات', name: 'Spanish Latte', description: 'سبانيش لاتيه غني.', price: 70, image: './images/lava-cake.jpg' },
+  { id: 'hot-20', category: 'drinks', categoryLabel: 'المشروبات', name: 'Pistachio Coffee', description: 'قهوة بالفستق.', price: 70, image: './images/lava-cake.jpg' },
+  { id: 'hot-21', category: 'drinks', categoryLabel: 'المشروبات', name: 'Mocha', description: 'موكا بالشوكولاتة والإسبريسو.', price: 75, image: './images/lava-cake.jpg' },
+  { id: 'hot-22', category: 'drinks', categoryLabel: 'المشروبات', name: 'White Mocha', description: 'وايت موكا بالشوكولاتة البيضاء.', price: 75, image: './images/lava-cake.jpg' },
+  { id: 'hot-23', category: 'drinks', categoryLabel: 'المشروبات', name: 'Caramel Macchiato', description: 'كراميل ماكياتو.', price: 75, image: './images/lava-cake.jpg' },
+  { id: 'hot-24', category: 'drinks', categoryLabel: 'المشروبات', name: 'Lotus Latte', description: 'لاتيه بنكهة اللوتس.', price: 75, image: './images/lava-cake.jpg' },
+  { id: 'hot-25', category: 'drinks', categoryLabel: 'المشروبات', name: 'Pistachio Latte', description: 'لاتيه بالفستق.', price: 85, image: './images/lava-cake.jpg' },
 ];
 
 // قيم ومميزات قسم "من نحن" (بدون ادعاءات تاريخية أو جوائز وهمية)
