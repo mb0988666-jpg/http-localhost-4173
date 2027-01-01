@@ -71,7 +71,6 @@ export default function Footer() {
           <p>
             © {CURRENT_YEAR} {RESTAURANT_CONFIG.name}. {t.footer.rights}
           </p>
-          <p>{t.footer.templateNote}</p>
         </div>
       </div>
     </footer>

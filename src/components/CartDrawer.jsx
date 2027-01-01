@@ -258,11 +258,10 @@ export default function CartDrawer({
                 </div>
                 <div className="pt-2.5 border-t border-[#f5ecda]/10 flex items-center justify-between">
                   <span className="font-bold text-[#f5ecda]">{t.cart.estimatedTotal}</span>
-                  <span className="text-xl font-extrabold text-[#d4af6a] tabular-nums">
+                  <span className="text-xl font-extrabold text-[#facc15] tabular-nums">
                     {subtotal} {t.currency}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#8e8372] pt-1">{t.cart.priceConfirmNote}</p>
               </div>
 
               <form id="checkout-form" onSubmit={handleCheckout} className="space-y-4">

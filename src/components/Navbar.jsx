@@ -36,12 +36,16 @@ export default function Navbar({ cartCount, onOpenCart, activeSection }) {
       <header
         id="main-navbar"
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#0d0c0a]/92 backdrop-blur-md border-b border-[#d4af6a]/15 shadow-lg shadow-black/40 py-3'
-            : 'bg-gradient-to-b from-[#0d0c0a]/90 via-[#0d0c0a]/45 to-transparent py-5'
+          isScrolled ? 'py-2.5 px-3 sm:px-6' : 'py-4 px-3 sm:px-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div
+          className={`max-w-7xl mx-auto px-4 sm:px-6 py-2.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-4 ${
+            isScrolled
+              ? 'bg-[#120f0c]/95 backdrop-blur-xl border-[#facc15]/30 shadow-[0_10px_35px_rgba(0,0,0,0.65)]'
+              : 'bg-[#120f0c]/75 backdrop-blur-md border-[#facc15]/20 shadow-lg shadow-black/40'
+          }`}
+        >
           {/* الشعار واسم المطعم */}
           <a
             href="#home"
@@ -52,13 +56,15 @@ export default function Navbar({ cartCount, onOpenCart, activeSection }) {
             className="flex items-center gap-3 group shrink-0"
             aria-label={RESTAURANT_CONFIG.name}
           >
-            <BrandEmblem className="w-10 h-10 transition-transform duration-300 group-hover:scale-105" />
+            <div className="p-1 rounded-xl bg-[#0b0a09]/80 border border-[#facc15]/35 shadow-[0_0_15px_rgba(250,204,21,0.18)] group-hover:shadow-[0_0_20px_rgba(250,204,21,0.35)] transition-all">
+              <BrandEmblem className="w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:scale-105" />
+            </div>
             <div className="flex flex-col leading-tight">
-              <span dir="ltr" className="font-brand text-xl sm:text-2xl font-bold text-[#f5ecda] tracking-wide">
+              <span dir="ltr" className="font-brand text-xl sm:text-2xl font-bold text-[#faf6ef] tracking-wider">
                 {RESTAURANT_CONFIG.name}
               </span>
-              <span className="text-[11px] text-[#d4af6a]/90 font-medium hidden sm:block">
-                {t.brandSubtitle}
+              <span dir="ltr" className="text-[11px] text-[#facc15] font-semibold tracking-wide hidden sm:block">
+                Drinks &amp; Burger.
               </span>
             </div>
           </a>

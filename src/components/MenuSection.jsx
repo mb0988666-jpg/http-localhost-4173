@@ -55,12 +55,6 @@ export default function MenuSection({ cart, onAddToCart, onUpdateQty }) {
           </p>
         </div>
 
-        {/* تنويه البيانات التجريبية */}
-        <div className="max-w-3xl mx-auto mb-10 px-4 py-3 rounded-2xl border border-[#d4af6a]/25 bg-[#151310]/90 flex items-start sm:items-center gap-3 text-sm text-[#e5d8bf]">
-          <Info className="w-5 h-5 text-[#d4af6a] shrink-0 mt-0.5 sm:mt-0" />
-          <p className="leading-relaxed">{t.menu.sampleNotice}</p>
-        </div>
-
         {/* شريط البحث وفلاتر الأقسام */}
         <div className="mb-12 space-y-6">
           <div className="max-w-md mx-auto relative">
@@ -182,16 +176,13 @@ export default function MenuSection({ cart, onAddToCart, onUpdateQty }) {
                     </p>
 
                     <div className="pt-4 border-t border-[#f5ecda]/8 flex items-center justify-between gap-3">
-                      <div className="flex flex-col">
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="text-2xl font-extrabold text-[#d4af6a] tabular-nums">
-                            {item.price}
-                          </span>
-                          <span className="text-xs font-semibold text-[#c2b7a3]">
-                            {t.currency}
-                          </span>
-                        </div>
-                        <span className="text-[11px] text-[#8e8372]">{t.samplePrice}</span>
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="text-2xl font-extrabold text-[#facc15] tabular-nums">
+                          {item.price}
+                        </span>
+                        <span className="text-xs font-semibold text-[#c2b7a3]">
+                          {t.currency}
+                        </span>
                       </div>
 
                       {qtyInCart === 0 ? (
