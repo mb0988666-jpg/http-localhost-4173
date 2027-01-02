@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import LanguageSwitcher from './components/LanguageSwitcher';
+import OrdersAppModal from './components/OrdersAppModal';
 import { BrandEmblem } from './components/Icons';
 import { NAV_LINKS, RESTAURANT_CONFIG } from './data/restaurantConfig';
 import { useLanguage } from './context/LanguageContext';
@@ -20,6 +21,7 @@ export default function App() {
   const { dir, t, getMenuItemText } = useLanguage();
   const [isLoading, setIsLoading] = useState(true);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isOrdersOpen, setIsOrdersOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [toast, setToast] = useState(null);
 
@@ -152,6 +154,7 @@ export default function App() {
       <Navbar
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
+        onOpenOrdersApp={() => setIsOrdersOpen(true)}
         activeSection={activeSection}
       />
 
@@ -183,6 +186,12 @@ export default function App() {
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
+      />
+
+      {/* تطبيق إدارة الطلبات وتسجيل الدخول */}
+      <OrdersAppModal
+        isOpen={isOrdersOpen}
+        onClose={() => setIsOrdersOpen(false)}
       />
 
       {/* إشعار الإضافة للسلة */}

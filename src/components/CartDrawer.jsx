@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { X, Plus, Minus, Trash2, ShoppingBag, Truck, Store, CheckCircle2 } from 'lucide-react';
 import { MENU_ITEMS, RESTAURANT_CONFIG, buildWhatsAppUrl } from '../data/restaurantConfig';
+import { addOrder } from '../data/orderStore';
 import { WhatsAppIcon } from './Icons';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -93,6 +94,21 @@ export default function CartDrawer({
     ]
       .filter(Boolean)
       .join('\n');
+
+    addOrder({
+      orderType,
+      customerName: customerName.trim(),
+      phone: phone.trim(),
+      address: orderType === 'delivery' ? address.trim() : '',
+      notes: notes.trim(),
+      items: cart.map((item) => ({
+        id: item.id,
+        name: getItemName(item),
+        quantity: item.quantity,
+        price: item.price,
+      })),
+      total: subtotal,
+    });
 
     const url = buildWhatsAppUrl(message);
     window.open(url, '_blank', 'noopener,noreferrer');

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ShoppingBag } from 'lucide-react';
+import { Menu, X, ShoppingBag, ClipboardList } from 'lucide-react';
 import { BrandEmblem } from './Icons';
 import { NAV_LINKS, RESTAURANT_CONFIG } from '../data/restaurantConfig';
 import { useLanguage } from '../context/LanguageContext';
 
-export default function Navbar({ cartCount, onOpenCart, activeSection }) {
+export default function Navbar({ cartCount, onOpenCart, onOpenOrdersApp, activeSection }) {
   const { t, isRtl } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -96,8 +96,20 @@ export default function Navbar({ cartCount, onOpenCart, activeSection }) {
             })}
           </nav>
 
-          {/* زر السلة وزر قائمة الموبايل */}
-          <div className="flex items-center gap-2.5">
+          {/* زر تسجيل الدخول للطلبات وزر السلة وزر قائمة الموبايل */}
+          <div className="flex items-center gap-2">
+            <button
+              id="nav-orders-app-btn"
+              type="button"
+              onClick={onOpenOrdersApp}
+              aria-label="تسجيل دخول الطلبات"
+              title="تسجيل دخول الطلبات"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-full bg-[#1e1a15] hover:bg-[#2a231c] text-[#facc15] border border-[#facc15]/35 font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer"
+            >
+              <ClipboardList className="w-4 h-4" />
+              <span className="hidden md:inline">الطلبات</span>
+            </button>
+
             <button
               id="nav-cart-btn"
               type="button"
