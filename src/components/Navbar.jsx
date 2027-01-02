@@ -102,11 +102,11 @@ export default function Navbar({ cartCount, onOpenCart, onOpenOrdersApp, onOpenT
               id="nav-track-order-btn"
               type="button"
               onClick={onOpenTrackOrder}
-              aria-label="متابعة طلبي"
-              title="متابعة طلبي"
+              aria-label={t.nav.trackOrder}
+              title={t.nav.trackOrder}
               className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-full bg-[#1e1a15] hover:bg-[#2a231c] text-[#faf6ef] border border-[#f5ecda]/20 hover:border-[#facc15]/50 font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer"
             >
-              <span>متابعة طلبي</span>
+              <span>{t.nav.trackOrder}</span>
             </button>
 
             <button
