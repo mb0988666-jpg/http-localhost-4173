@@ -4,7 +4,7 @@ import { BrandEmblem } from './Icons';
 import { NAV_LINKS, RESTAURANT_CONFIG } from '../data/restaurantConfig';
 import { useLanguage } from '../context/LanguageContext';
 
-export default function Navbar({ cartCount, onOpenCart, onOpenOrdersApp, activeSection }) {
+export default function Navbar({ cartCount, onOpenCart, onOpenOrdersApp, onOpenTrackOrder, activeSection }) {
   const { t, isRtl } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -96,8 +96,19 @@ export default function Navbar({ cartCount, onOpenCart, onOpenOrdersApp, activeS
             })}
           </nav>
 
-          {/* زر تسجيل الدخول للطلبات وزر السلة وزر قائمة الموبايل */}
+          {/* زر متابعة طلبي وزر تسجيل الدخول للطلبات وزر السلة وزر قائمة الموبايل */}
           <div className="flex items-center gap-2">
+            <button
+              id="nav-track-order-btn"
+              type="button"
+              onClick={onOpenTrackOrder}
+              aria-label="متابعة طلبي"
+              title="متابعة طلبي"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-full bg-[#1e1a15] hover:bg-[#2a231c] text-[#faf6ef] border border-[#f5ecda]/20 hover:border-[#facc15]/50 font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer"
+            >
+              <span>متابعة طلبي</span>
+            </button>
+
             <button
               id="nav-orders-app-btn"
               type="button"

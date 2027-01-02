@@ -49,6 +49,9 @@ export default function CartDrawer({
     [cart]
   );
 
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [placedOrderId, setPlacedOrderId] = useState(null);
+
   const handleCheckout = (e) => {
     e.preventDefault();
     setErrorMsg('');
@@ -70,32 +73,11 @@ export default function CartDrawer({
       return;
     }
 
-    const itemsLines = cart
-      .map(
-        (item, idx) =>
-          `${idx + 1}. ${getItemName(item)} × ${item.quantity} = ${item.price * item.quantity} ${t.currency}`
-      )
-      .join('\n');
+    setShowConfirm(true);
+  };
 
-    const message = [
-      t.cart.waHeader(RESTAURANT_CONFIG.name),
-      '',
-      `${t.cart.waOrderType}: ${orderType === 'delivery' ? t.cart.delivery : t.cart.pickup}`,
-      `${t.cart.waName}: ${customerName.trim()}`,
-      `${t.cart.waPhone}: ${phone.trim()}`,
-      orderType === 'delivery' ? `${t.cart.waAddress}: ${address.trim()}` : null,
-      notes.trim() ? `${t.cart.waNotes}: ${notes.trim()}` : null,
-      '',
-      `${t.cart.waDetails}:`,
-      itemsLines,
-      '',
-      `${t.cart.waTotal}: ${subtotal} ${t.currency}`,
-      t.cart.waFooter,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    addOrder({
+  const confirmAndSendOrder = () => {
+    const created = addOrder({
       orderType,
       customerName: customerName.trim(),
       phone: phone.trim(),
@@ -110,10 +92,10 @@ export default function CartDrawer({
       total: subtotal,
     });
 
-    const url = buildWhatsAppUrl(message);
-    window.open(url, '_blank', 'noopener,noreferrer');
+    setShowConfirm(false);
+    setPlacedOrderId(created.id);
     setSubmittedNotice(true);
-    setTimeout(() => setSubmittedNotice(false), 5000);
+    onClearCart();
   };
 
   return (
@@ -392,15 +374,50 @@ export default function CartDrawer({
 
         {cart.length > 0 && (
           <div className="p-5 border-t border-[#f5ecda]/10 bg-[#151310] shrink-0">
-            <button
-              id="whatsapp-checkout-btn"
-              type="submit"
-              form="checkout-form"
-              className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-full bg-[#25D366] hover:bg-[#2ee071] text-[#082412] font-extrabold text-base transition-all shadow-lg shadow-[#25D366]/15 cursor-pointer"
-            >
-              <WhatsAppIcon className="w-5 h-5" />
-              <span>{t.cart.checkoutBtn}</span>
-            </button>
+            {showConfirm ? (
+              <div className="space-y-3 p-3.5 rounded-2xl bg-[#1e1a15] border border-[#facc15]/40">
+                <p className="text-sm font-bold text-[#faf6ef] text-center">
+                  هل أنت متأكد من تأكيد وإرسال الطلب؟
+                </p>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    id="confirm-order-yes-btn"
+                    type="button"
+                    onClick={confirmAndSendOrder}
+                    className="py-3 rounded-full bg-[#facc15] hover:bg-[#fde047] text-[#0b0a09] font-extrabold text-sm transition-colors cursor-pointer"
+                  >
+                    نعم، تأكيد الطلب
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirm(false)}
+                    className="py-3 rounded-full bg-[#0b0a09] text-[#c2b7a3] hover:text-[#faf6ef] border border-[#f5ecda]/15 font-bold text-sm transition-colors cursor-pointer"
+                  >
+                    تعديل
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                id="place-order-btn"
+                type="submit"
+                form="checkout-form"
+                className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-full bg-[#facc15] hover:bg-[#fde047] text-[#0b0a09] font-extrabold text-base transition-all shadow-lg shadow-[#facc15]/15 cursor-pointer"
+              >
+                <CheckCircle2 className="w-5 h-5" />
+                <span>تأكيد وإرسال الطلب</span>
+              </button>
+            )}
+          </div>
+        )}
+        {placedOrderId && submittedNotice && (
+          <div className="p-4 bg-emerald-500/15 border-t border-emerald-500/30 text-center space-y-1">
+            <p className="text-xs font-bold text-emerald-300">
+              تم إرسال طلبك بنجاح! رقم الطلب: <span dir="ltr">#{placedOrderId}</span>
+            </p>
+            <p className="text-[11px] text-[#c2b7a3]">
+              يمكنك متابعة حالة طلبك من زر &quot;متابعة طلبي&quot; في الأعلى.
+            </p>
           </div>
         )}
       </aside>

@@ -8,9 +8,9 @@ import GallerySection from './components/GallerySection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import OrdersAppModal from './components/OrdersAppModal';
+import TrackOrderModal from './components/TrackOrderModal';
 import { BrandEmblem } from './components/Icons';
 import { NAV_LINKS, RESTAURANT_CONFIG } from './data/restaurantConfig';
 import { useLanguage } from './context/LanguageContext';
@@ -22,6 +22,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isOrdersOpen, setIsOrdersOpen] = useState(false);
+  const [isTrackOpen, setIsTrackOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [toast, setToast] = useState(null);
 
@@ -155,6 +156,7 @@ export default function App() {
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenOrdersApp={() => setIsOrdersOpen(true)}
+        onOpenTrackOrder={() => setIsTrackOpen(true)}
         activeSection={activeSection}
       />
 
@@ -175,9 +177,6 @@ export default function App() {
       {/* زر اللغة الجانبي */}
       <LanguageSwitcher />
 
-      {/* زر واتساب العائم */}
-      <FloatingWhatsApp />
-
       {/* درج سلة الطلبات */}
       <CartDrawer
         isOpen={isCartOpen}
@@ -192,6 +191,12 @@ export default function App() {
       <OrdersAppModal
         isOpen={isOrdersOpen}
         onClose={() => setIsOrdersOpen(false)}
+      />
+
+      {/* نافذة متابعة حالة الطلب */}
+      <TrackOrderModal
+        isOpen={isTrackOpen}
+        onClose={() => setIsTrackOpen(false)}
       />
 
       {/* إشعار الإضافة للسلة */}

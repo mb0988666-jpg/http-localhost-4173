@@ -95,10 +95,10 @@ export default function OrdersAppModal({ isOpen, onClose }) {
 
   const stats = useMemo(() => {
     const total = orders.length;
-    const newCount = orders.filter((o) => o.status === 'new').length;
+    const newCount = orders.filter((o) => o.status === 'pending' || o.status === 'new').length;
     const preparingCount = orders.filter((o) => o.status === 'preparing').length;
     const revenue = orders
-      .filter((o) => o.status !== 'cancelled')
+      .filter((o) => o.status !== 'rejected' && o.status !== 'cancelled')
       .reduce((sum, o) => sum + (Number(o.total) || 0), 0);
     return { total, newCount, preparingCount, revenue };
   }, [orders]);
@@ -406,8 +406,24 @@ export default function OrdersAppModal({ isOpen, onClose }) {
                         </div>
                       </div>
 
-                      {/* أزرار تغيير الحالة */}
+                      {/* أزرار القبول والرفض وتغيير الحالة */}
                       <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setOrders(updateOrderStatus(order.id, 'accepted'))}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition-colors cursor-pointer"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>قبول الطلب</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setOrders(updateOrderStatus(order.id, 'rejected'))}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold border border-red-500/40 transition-colors cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                          <span>رفض الطلب</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => setOrders(updateOrderStatus(order.id, 'preparing'))}
@@ -419,7 +435,7 @@ export default function OrdersAppModal({ isOpen, onClose }) {
                         <button
                           type="button"
                           onClick={() => setOrders(updateOrderStatus(order.id, 'ready'))}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/30 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 text-xs font-bold border border-teal-500/30 transition-colors cursor-pointer"
                         >
                           <PackageCheck className="w-3.5 h-3.5" />
                           <span>جاهز</span>

@@ -98,18 +98,6 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="pt-2">
-                <a
-                  id="contact-whatsapp-btn"
-                  href={generalWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#2ee071] text-[#082412] font-extrabold text-sm sm:text-base transition-all shadow-lg shadow-[#25D366]/15"
-                >
-                  <WhatsAppIcon className="w-5 h-5" />
-                  <span>{t.contact.whatsappBtn}</span>
-                </a>
-              </div>
             </div>
 
             <div className="mt-8 pt-6 border-t border-[#f5ecda]/10 flex items-center justify-between gap-4">
