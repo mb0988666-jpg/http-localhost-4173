@@ -45,6 +45,7 @@ export default function OrdersAppModal({ isOpen, onClose }) {
 
   const [orders, setOrders] = useState(() => getOrders());
   const [statusFilter, setStatusFilter] = useState('all');
+  const [pendingStatusChange, setPendingStatusChange] = useState(null); // { orderId, status, label }
 
   useEffect(() => {
     if (!isOpen) return;
@@ -407,48 +408,76 @@ export default function OrdersAppModal({ isOpen, onClose }) {
                       </div>
 
                       {/* أزرار القبول والرفض وتغيير الحالة */}
-                      <div className="flex flex-wrap items-center gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setOrders(updateOrderStatus(order.id, 'accepted'))}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition-colors cursor-pointer"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>قبول الطلب</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setOrders(updateOrderStatus(order.id, 'rejected'))}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold border border-red-500/40 transition-colors cursor-pointer"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                          <span>رفض الطلب</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setOrders(updateOrderStatus(order.id, 'preparing'))}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-bold border border-sky-500/30 transition-colors cursor-pointer"
-                        >
-                          <ChefHat className="w-3.5 h-3.5" />
-                          <span>قيد التحضير</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setOrders(updateOrderStatus(order.id, 'ready'))}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 text-xs font-bold border border-teal-500/30 transition-colors cursor-pointer"
-                        >
-                          <PackageCheck className="w-3.5 h-3.5" />
-                          <span>جاهز</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setOrders(updateOrderStatus(order.id, 'completed'))}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-500/15 hover:bg-zinc-500/25 text-zinc-200 text-xs font-bold border border-zinc-500/30 transition-colors cursor-pointer"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>مكتمل</span>
-                        </button>
-                      </div>
+                      {pendingStatusChange?.orderId === order.id ? (
+                        <div className="p-3 rounded-xl bg-[#0b0a09] border border-[#facc15]/40 flex flex-wrap items-center justify-between gap-3">
+                          <p className="text-xs font-bold text-[#faf6ef]">
+                            هل أنت متأكد من تغيير حالة الطلب <span dir="ltr" className="text-[#facc15]">#{order.id}</span> إلى{' '}
+                            <span className="text-[#facc15]">&quot;{pendingStatusChange.label}&quot;</span>؟
+                          </p>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setOrders(updateOrderStatus(order.id, pendingStatusChange.status));
+                                setPendingStatusChange(null);
+                              }}
+                              className="px-3.5 py-1.5 rounded-lg bg-[#facc15] hover:bg-[#fde047] text-[#0b0a09] text-xs font-extrabold transition-colors cursor-pointer"
+                            >
+                              نعم، تأكيد
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setPendingStatusChange(null)}
+                              className="px-3.5 py-1.5 rounded-lg bg-[#181410] text-[#c2b7a3] hover:text-[#faf6ef] border border-[#f5ecda]/15 text-xs font-bold transition-colors cursor-pointer"
+                            >
+                              إلغاء
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => setPendingStatusChange({ orderId: order.id, status: 'accepted', label: 'مقبول' })}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold border border-emerald-500/40 transition-colors cursor-pointer"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>قبول الطلب</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPendingStatusChange({ orderId: order.id, status: 'rejected', label: 'مرفوض' })}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-bold border border-red-500/40 transition-colors cursor-pointer"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                            <span>رفض الطلب</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPendingStatusChange({ orderId: order.id, status: 'preparing', label: 'قيد التحضير' })}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-bold border border-sky-500/30 transition-colors cursor-pointer"
+                          >
+                            <ChefHat className="w-3.5 h-3.5" />
+                            <span>قيد التحضير</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPendingStatusChange({ orderId: order.id, status: 'ready', label: 'جاهز' })}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 text-xs font-bold border border-teal-500/30 transition-colors cursor-pointer"
+                          >
+                            <PackageCheck className="w-3.5 h-3.5" />
+                            <span>جاهز</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setPendingStatusChange({ orderId: order.id, status: 'completed', label: 'مكتمل' })}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-500/15 hover:bg-zinc-500/25 text-zinc-200 text-xs font-bold border border-zinc-500/30 transition-colors cursor-pointer"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>مكتمل</span>
+                          </button>
+                        </div>
+                      )}
                     </div>
                   );
                 })}
